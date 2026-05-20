@@ -1,0 +1,526 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/runtime/story_preview.gd" id="1_qp4xm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+bg_color = Color(0.09, 0.035, 0.027, 0.74)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.73, 0.53, 0.52)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0, 0, 0, 0.38)
+shadow_size = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_name"]
+bg_color = Color(0.75, 0.23, 0.19, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_float"]
+bg_color = Color(0.08, 0.055, 0.05, 0.78)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice"]
+bg_color = Color(1, 0.92, 0.8, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.43, 0.25, 0.85)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="StoryPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qp4xm")
+
+[node name="BaseColor" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.085, 0.078, 0.105, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SceneTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.18)
+
+[node name="CharacterImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.12
+anchor_top = 0.02
+anchor_right = 0.92
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="TopRibbon" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.0
+anchor_right = 1.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_float")
+
+[node name="TopMargin" type="MarginContainer" parent="TopRibbon"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 12
+
+[node name="TopRow" type="HBoxContainer" parent="TopRibbon/TopMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="TopRibbon/TopMargin/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+text = "返回"
+
+[node name="TitleLabel" type="Label" parent="TopRibbon/TopMargin/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+text = "作品标题"
+
+[node name="CurrentBackgroundLabel" type="Label" parent="TopRibbon/TopMargin/TopRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+text = "背景：未设置"
+
+[node name="CurrentCharacterLabel" type="Label" parent="TopRibbon/TopMargin/TopRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+text = "立绘：未设置"
+
+[node name="CurrentBgmLabel" type="Label" parent="TopRibbon/TopMargin/TopRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+text = "BGM：未设置"
+
+[node name="ChoiceButtons" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.28
+anchor_top = 0.2
+anchor_right = 0.72
+anchor_bottom = 0.62
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.66
+anchor_right = 0.92
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="DialogueMargin" type="MarginContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 24
+
+[node name="DialogueColumn" type="VBoxContainer" parent="DialoguePanel/DialogueMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SpeakerPlate" type="PanelContainer" parent="DialoguePanel/DialogueMargin/DialogueColumn"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_name")
+
+[node name="SpeakerMargin" type="MarginContainer" parent="DialoguePanel/DialogueMargin/DialogueColumn/SpeakerPlate"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/DialogueMargin/DialogueColumn/SpeakerPlate/SpeakerMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "说话者"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/DialogueMargin/DialogueColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1)
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+text = "剧情内容"
+
+[node name="EndingLabel" type="Label" parent="DialoguePanel/DialogueMargin/DialogueColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.55, 1)
+theme_override_font_sizes/font_size = 28
+text = "结尾标题"
+
+[node name="ContinueButton" type="Button" parent="DialoguePanel/DialogueMargin/DialogueColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "NEXT"
+
+[node name="BottomToolbar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_top = 0.94
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_float")
+
+[node name="ToolbarMargin" type="MarginContainer" parent="BottomToolbar"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="ToolbarRow" type="HBoxContainer" parent="BottomToolbar/ToolbarMargin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="AutoPlayButton" type="Button" parent="BottomToolbar/ToolbarMargin/ToolbarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+text = "自动"
+
+[node name="FastForwardButton" type="Button" parent="BottomToolbar/ToolbarMargin/ToolbarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 38)
+layout_mode = 2
+text = "快进"
+
+[node name="HistoryButton" type="Button" parent="BottomToolbar/ToolbarMargin/ToolbarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 38)
+layout_mode = 2
+text = "历史"
+
+[node name="SettingsButton" type="Button" parent="BottomToolbar/ToolbarMargin/ToolbarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 38)
+layout_mode = 2
+text = "设置"
+
+[node name="StatusLabel" type="Label" parent="BottomToolbar/ToolbarMargin/ToolbarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+text = "准备中"
+
+[node name="SaveCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.24
+anchor_top = 0.82
+anchor_right = 0.76
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_float")
+
+[node name="SaveMargin" type="MarginContainer" parent="SaveCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="SaveRows" type="GridContainer" parent="SaveCard/SaveMargin"]
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="SaveSlot1Button" type="Button" parent="SaveCard/SaveMargin/SaveRows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "保存 1"
+
+[node name="SaveSlot2Button" type="Button" parent="SaveCard/SaveMargin/SaveRows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "保存 2"
+
+[node name="SaveSlot3Button" type="Button" parent="SaveCard/SaveMargin/SaveRows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "保存 3"
+
+[node name="LoadSlot1Button" type="Button" parent="SaveCard/SaveMargin/SaveRows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "读取 1"
+
+[node name="LoadSlot2Button" type="Button" parent="SaveCard/SaveMargin/SaveRows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "读取 2"
+
+[node name="LoadSlot3Button" type="Button" parent="SaveCard/SaveMargin/SaveRows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "读取 3"
+
+[node name="HistoryCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.58
+anchor_top = 0.1
+anchor_right = 0.96
+anchor_bottom = 0.58
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_float")
+
+[node name="HistoryMargin" type="MarginContainer" parent="HistoryCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="HistoryColumn" type="VBoxContainer" parent="HistoryCard/HistoryMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HistoryTitle" type="Label" parent="HistoryCard/HistoryMargin/HistoryColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 20
+text = "历史回看"
+
+[node name="HistoryList" type="ItemList" parent="HistoryCard/HistoryMargin/HistoryColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+
+[node name="SettingsCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.12
+anchor_right = 0.45
+anchor_bottom = 0.48
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_float")
+
+[node name="SettingsMargin" type="MarginContainer" parent="SettingsCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="SettingsColumn" type="VBoxContainer" parent="SettingsCard/SettingsMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsTitle" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 20
+text = "基础设置"
+
+[node name="AutoDelayRow" type="HBoxContainer" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AutoDelayLabel" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/AutoDelayRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "自动间隔"
+
+[node name="AutoDelaySlider" type="HSlider" parent="SettingsCard/SettingsMargin/SettingsColumn/AutoDelayRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.8
+max_value = 4.0
+step = 0.1
+value = 1.8
+
+[node name="AutoDelayValue" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/AutoDelayRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "1.8s"
+
+[node name="FastDelayRow" type="HBoxContainer" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FastDelayLabel" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/FastDelayRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "快进间隔"
+
+[node name="FastDelaySlider" type="HSlider" parent="SettingsCard/SettingsMargin/SettingsColumn/FastDelayRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.12
+max_value = 0.9
+step = 0.02
+value = 0.28
+
+[node name="FastDelayValue" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/FastDelayRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "0.28s"
+
+[node name="TextSpeedRow" type="HBoxContainer" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextSpeedLabel" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/TextSpeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "文字速度"
+
+[node name="TextSpeedSlider" type="HSlider" parent="SettingsCard/SettingsMargin/SettingsColumn/TextSpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 12.0
+max_value = 90.0
+step = 1.0
+value = 42.0
+
+[node name="TextSpeedValue" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/TextSpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "42 字/秒"
+
+[node name="BgmVolumeRow" type="HBoxContainer" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BgmVolumeLabel" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/BgmVolumeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "BGM 音量"
+
+[node name="BgmVolumeSlider" type="HSlider" parent="SettingsCard/SettingsMargin/SettingsColumn/BgmVolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="BgmVolumeValue" type="Label" parent="SettingsCard/SettingsMargin/SettingsColumn/BgmVolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "80%"
+
+[node name="MuteBgmButton" type="Button" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "静音 BGM"
+
+[node name="PanelToggles" type="HBoxContainer" parent="SettingsCard/SettingsMargin/SettingsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ShowSavePanelCheck" type="CheckBox" parent="SettingsCard/SettingsMargin/SettingsColumn/PanelToggles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "显示存档"
+
+[node name="ShowHistoryPanelCheck" type="CheckBox" parent="SettingsCard/SettingsMargin/SettingsColumn/PanelToggles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.78, 1)
+text = "显示历史"
+
+[node name="AutoPlayTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="FastForwardTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="TextRevealTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

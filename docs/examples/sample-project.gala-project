@@ -1,0 +1,49 @@
+{
+	"kind": "project",
+	"title": "夏末站台",
+	"author": "galagala sample",
+	"version": "0.1.0",
+	"description": "一个用于测试制作版导入流程的原型工程包。",
+	"story": {
+		"entry_node_id": "start",
+		"nodes": [
+			{
+				"id": "start",
+				"type": "dialogue",
+				"speaker": "旁白",
+				"text": "黄昏的站台上，列车还没有进站。",
+				"next": "choice_1"
+			},
+			{
+				"id": "choice_1",
+				"type": "choice",
+				"options": [
+					{
+						"text": "继续等待",
+						"next": "wait_ending"
+					},
+					{
+						"text": "转身离开",
+						"next": "leave_ending"
+					}
+				]
+			},
+			{
+				"id": "wait_ending",
+				"type": "end",
+				"title": "等到了风，也等到了人"
+			},
+			{
+				"id": "leave_ending",
+				"type": "end",
+				"title": "列车进站前，你先离开了"
+			}
+		]
+	},
+	"editor": {
+		"selected_node_id": "start",
+		"zoom": 1.0,
+		"format_version": 1
+	}
+}
+

@@ -1,0 +1,214 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/runtime/title_menu.gd" id="1_8n4ox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+bg_color = Color(1, 0.972549, 0.894118, 0.82)
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+shadow_color = Color(0.25, 0.12, 0.04, 0.22)
+shadow_size = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.82, 0.47451, 0.207843, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.819608, 0.529412, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
+bg_color = Color(0.133333, 0.0980392, 0.0705882, 0.78)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="TitleMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8n4ox")
+
+[node name="BaseColor" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.88, 0.71, 0.47, 1)
+
+[node name="CoverImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FallbackBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.89, 0.75, 0.52, 0.35)
+
+[node name="LeftVeil" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 0.48
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.972549, 0.894118, 0.55)
+
+[node name="MenuPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_right = 480.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="MenuMargin" type="MarginContainer" parent="MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 54
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 46
+
+[node name="MenuColumn" type="VBoxContainer" parent="MenuPanel/MenuMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TitleBlock" type="VBoxContainer" parent="MenuPanel/MenuMargin/MenuColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BrandLabel" type="Label" parent="MenuPanel/MenuMargin/MenuColumn/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.239216, 0.0823529, 1)
+theme_override_font_sizes/font_size = 18
+text = "GALAGALA PLAY"
+
+[node name="TitleLabel" type="Label" parent="MenuPanel/MenuMargin/MenuColumn/TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.13, 0.04, 1)
+theme_override_font_sizes/font_size = 40
+autowrap_mode = 3
+text = "未命名作品"
+
+[node name="AuthorLabel" type="Label" parent="MenuPanel/MenuMargin/MenuColumn/TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47, 0.26, 0.13, 1)
+autowrap_mode = 3
+text = "作者：未署名"
+
+[node name="DescriptionLabel" type="Label" parent="MenuPanel/MenuMargin/MenuColumn/TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.22, 0.16, 1)
+autowrap_mode = 3
+text = "作品简介"
+
+[node name="MenuButtons" type="VBoxContainer" parent="MenuPanel/MenuMargin/MenuColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="NewGameButton" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "✦ 新游戏"
+
+[node name="ContinueButton" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "▰ 继续游戏"
+
+[node name="LoadSlot1Button" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "读取存档 1"
+
+[node name="LoadSlot2Button" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "读取存档 2"
+
+[node name="LoadSlot3Button" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "读取存档 3"
+
+[node name="SettingsButton" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "系统设置"
+
+[node name="BackButton" type="Button" parent="MenuPanel/MenuMargin/MenuColumn/MenuButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "返回作品库"
+
+[node name="StatusLabel" type="Label" parent="MenuPanel/MenuMargin/MenuColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.24, 0.11, 1)
+autowrap_mode = 3
+text = "选择新游戏或读取存档。"
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 9
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -440.0
+offset_top = 34.0
+offset_right = -34.0
+offset_bottom = 188.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
+
+[node name="SettingsMargin" type="MarginContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="SettingsText" type="Label" parent="SettingsPanel/SettingsMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+text = "系统设置会继续扩展：音量、文字速度、窗口模式、语言等。当前版本先保留入口。"
