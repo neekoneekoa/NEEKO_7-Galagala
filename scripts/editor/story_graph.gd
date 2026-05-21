@@ -3,6 +3,7 @@ class_name StoryGraph
 
 signal story_node_selected(node_id: String)
 signal request_add_asset(asset: Dictionary, position: Vector2)
+signal graph_context_requested(screen_position: Vector2, graph_position: Vector2, node_id: String)
 
 var node_entries: Array = []
 var node_positions: Dictionary = {}
@@ -40,8 +41,12 @@ func _create_node(node: Dictionary) -> void:
   graph_node.set_meta("node_id", node_id)
   graph_node.size = Vector2(220, 140)
   graph_node.gui_input.connect(func(event: InputEvent) -> void:
-    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-      story_node_selected.emit(node_id)
+    if event is InputEventMouseButton and event.pressed:
+      if event.button_index == MOUSE_BUTTON_LEFT:
+        story_node_selected.emit(node_id)
+      elif event.button_index == MOUSE_BUTTON_RIGHT:
+        graph_context_requested.emit(graph_node.get_screen_position() + event.position, graph_node.position_offset, node_id)
+        graph_node.accept_event()
   )
   var body := VBoxContainer.new()
   body.offset_left = 8
@@ -86,3 +91,8 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
   if not (data is Dictionary):
     return
   request_add_asset.emit(data.get("asset", {}), at_position)
+
+
+func _gui_input(event: InputEvent) -> void:
+  if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+    graph_context_requested.emit(get_screen_position() + event.position, scroll_offset + event.position / zoom, "")

@@ -6,6 +6,8 @@ const LibraryServiceRef = preload("res://scripts/core/library_service.gd")
 const EDITOR_SCENE_PATH := "res://scenes/editor/project_editor.tscn"
 const PREVIEW_SCENE_PATH := "res://scenes/runtime/story_preview.tscn"
 const TITLE_MENU_SCENE_PATH := "res://scenes/runtime/title_menu.tscn"
+const CONTEXT_ACTION_OPEN := 0
+const CONTEXT_ACTION_DELETE := 1
 
 @onready var library_tabs: TabContainer = %LibraryTabs
 @onready var creations_list: ItemList = %CreationsList
@@ -22,6 +24,7 @@ const TITLE_MENU_SCENE_PATH := "res://scenes/runtime/title_menu.tscn"
 @onready var open_button: Button = %OpenButton
 @onready var delete_button: Button = %DeleteButton
 @onready var import_dialog: FileDialog = %ImportDialog
+@onready var context_menu: PopupMenu = %EntryContextMenu
 
 var library = LibraryServiceRef.new()
 var entries_by_kind := {
@@ -32,6 +35,8 @@ var selected_indices := {
   KIND_PROJECT: -1,
   KIND_GAME: -1
 }
+var context_kind := KIND_PROJECT
+var context_index := -1
 
 
 func _ready() -> void:
@@ -44,9 +49,15 @@ func _ready() -> void:
   library_tabs.tab_changed.connect(_on_tab_changed)
   creations_list.item_selected.connect(func(index: int) -> void: _on_item_selected(KIND_PROJECT, index))
   games_list.item_selected.connect(func(index: int) -> void: _on_item_selected(KIND_GAME, index))
+  creations_list.item_clicked.connect(func(index: int, at_position: Vector2, mouse_button_index: int) -> void: _on_item_clicked(KIND_PROJECT, index, at_position, mouse_button_index))
+  games_list.item_clicked.connect(func(index: int, at_position: Vector2, mouse_button_index: int) -> void: _on_item_clicked(KIND_GAME, index, at_position, mouse_button_index))
+  creations_list.item_activated.connect(func(index: int) -> void: _on_item_activated(KIND_PROJECT, index))
+  games_list.item_activated.connect(func(index: int) -> void: _on_item_activated(KIND_GAME, index))
   import_dialog.file_selected.connect(_on_import_file_selected)
+  context_menu.id_pressed.connect(_on_context_menu_id_pressed)
+  _setup_context_menu()
   _reload_library()
-  _set_status("作品库已经就绪。现在可以创建工程并进入编辑器。")
+  _set_status("作品库已经就绪。现在可以创建工程、双击打开作品，或在列表中右键进行更多操作。")
 
 
 func _on_new_project_pressed() -> void:
@@ -130,6 +141,17 @@ func _on_item_selected(kind: String, index: int) -> void:
   _update_detail_panel()
 
 
+func _on_item_clicked(kind: String, index: int, at_position: Vector2, mouse_button_index: int) -> void:
+  _select_entry(kind, index)
+  if mouse_button_index == MOUSE_BUTTON_RIGHT:
+    _show_context_menu(kind, index, _list_for_kind(kind).get_screen_position() + at_position)
+
+
+func _on_item_activated(kind: String, index: int) -> void:
+  _select_entry(kind, index)
+  _open_entry(kind, index)
+
+
 func _reload_library() -> void:
   entries_by_kind[KIND_PROJECT] = library.list_entries(KIND_PROJECT)
   entries_by_kind[KIND_GAME] = library.list_entries(KIND_GAME)
@@ -202,7 +224,7 @@ func _update_detail_panel() -> void:
   open_button.text = "打开编辑器" if kind == KIND_PROJECT else "开始游玩"
   open_button.disabled = false
   delete_button.disabled = false
-  footer_label.text = "当前里程碑：本地作品库 / 编辑器 / 运行器 / 标准包导入导出"
+  footer_label.text = "双击可直接打开，右键可打开菜单。当前里程碑：本地作品库 / 编辑器 / 运行器 / 标准包导入导出"
 
 
 func _get_selected_entry() -> Dictionary:
@@ -232,6 +254,85 @@ func _list_for_kind(kind: String) -> ItemList:
 
 func _set_status(message: String) -> void:
   status_label.text = message
+
+
+func _setup_context_menu() -> void:
+  context_menu.clear()
+  context_menu.add_item("打开", CONTEXT_ACTION_OPEN)
+  context_menu.add_separator()
+  context_menu.add_item("删除", CONTEXT_ACTION_DELETE)
+
+
+func _show_context_menu(kind: String, index: int, screen_position: Vector2) -> void:
+  context_kind = kind
+  context_index = index
+  var open_label := "打开编辑器" if kind == KIND_PROJECT else "开始游玩"
+  context_menu.set_item_text(context_menu.get_item_index(CONTEXT_ACTION_OPEN), open_label)
+  context_menu.position = Vector2i(screen_position)
+  context_menu.popup()
+
+
+func _on_context_menu_id_pressed(action_id: int) -> void:
+  if context_index < 0:
+    return
+
+  match action_id:
+    CONTEXT_ACTION_OPEN:
+      _open_entry(context_kind, context_index)
+    CONTEXT_ACTION_DELETE:
+      _delete_entry(context_kind, context_index)
+
+
+func _open_entry(kind: String, index: int) -> void:
+  var entry := _entry_for(kind, index)
+  if entry.is_empty():
+    _set_status("请先选中一个作品。")
+    return
+
+  selected_indices[kind] = index
+  var entry_kind := String(entry.get("kind", ""))
+  if entry_kind == KIND_PROJECT:
+    SessionState.open_project(String(entry.get("id", "")))
+    get_tree().change_scene_to_file(EDITOR_SCENE_PATH)
+    return
+
+  var payload := library.load_game(String(entry.get("id", "")))
+  if payload.is_empty():
+    _set_status("无法读取当前分享版作品。")
+    return
+  SessionState.open_preview(
+    String(entry.get("id", "")),
+    payload.get("metadata", {}),
+    payload.get("story", {}),
+    {},
+    KIND_GAME
+  )
+  get_tree().change_scene_to_file(TITLE_MENU_SCENE_PATH)
+
+
+func _delete_entry(kind: String, index: int) -> void:
+  var entry := _entry_for(kind, index)
+  if entry.is_empty():
+    _set_status("当前没有可删除的作品。")
+    return
+
+  selected_indices[kind] = index
+  var title := String(entry.get("title", "未命名作品"))
+  var id := String(entry.get("id", ""))
+  if library.delete_entry(kind, id):
+    selected_indices[kind] = -1
+    context_index = -1
+    _reload_library()
+    _set_status("已删除：%s" % title)
+  else:
+    _set_status("删除失败：%s" % title)
+
+
+func _entry_for(kind: String, index: int) -> Dictionary:
+  var entries: Array = entries_by_kind[kind]
+  if index < 0 or index >= entries.size():
+    return {}
+  return entries[index]
 
 
 func _load_texture_from_path(path: String) -> Texture2D:

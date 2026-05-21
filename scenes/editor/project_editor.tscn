@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/editor/project_editor.gd" id="1_w6vbx"]
+[ext_resource type="Script" path="res://scripts/editor/project_editor.gd" id="1_editor"]
 [ext_resource type="Script" path="res://scripts/editor/asset_library_list.gd" id="2_assetlist"]
 [ext_resource type="Script" path="res://scripts/editor/story_graph.gd" id="3_storygraph"]
 
@@ -25,6 +25,8 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_collapsed"]
+
 [node name="ProjectEditor" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -32,7 +34,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_w6vbx")
+script = ExtResource("1_editor")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -81,560 +83,541 @@ layout_mode = 2
 theme_override_constants/separation = 18
 
 [node name="HeaderCard" type="PanelContainer" parent="Shell/RootColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
 [node name="HeaderPadding" type="MarginContainer" parent="Shell/RootColumn/HeaderCard"]
 layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
 
-[node name="HeaderColumn" type="VBoxContainer" parent="Shell/RootColumn/HeaderCard/HeaderPadding"]
+[node name="HeaderTop" type="HBoxContainer" parent="Shell/RootColumn/HeaderCard/HeaderPadding"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
 
-[node name="HeaderTop" type="HBoxContainer" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="BackButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn/HeaderTop"]
+[node name="BackButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 48)
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "返回首页"
 
-[node name="SaveButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn/HeaderTop"]
+[node name="SaveButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 48)
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "保存工程"
 
-[node name="PreviewButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn/HeaderTop"]
+[node name="PreviewButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 48)
+custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 text = "试玩"
 
-[node name="ExportProjectButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn/HeaderTop"]
+[node name="ExportProjectButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(170, 48)
+custom_minimum_size = Vector2(132, 40)
 layout_mode = 2
-text = "导出制作版"
+text = "导出制作包"
 
-[node name="ExportGameButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn/HeaderTop"]
+[node name="ExportGameButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(170, 48)
+custom_minimum_size = Vector2(132, 40)
 layout_mode = 2
-text = "导出分享版"
+text = "导出分享包"
 
-[node name="ProjectLabel" type="Label" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn"]
+[node name="HeaderActionsSpacer" type="Control" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeaderCollapseButton" type="Button" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderTop"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.972549, 0.956863, 0.917647, 1)
-theme_override_font_sizes/font_size = 30
-text = "当前工程："
+text = "^"
 
-[node name="HeaderHint" type="Label" parent="Shell/RootColumn/HeaderCard/HeaderPadding/HeaderColumn"]
+[node name="HeaderCollapsedRow" type="HBoxContainer" parent="Shell/RootColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.87451, 0.862745, 0.847059, 1)
-autowrap_mode = 3
-text = "在这里编辑剧情节点、资源节点和作品信息；完成后可以试玩，也可以导出制作版或分享版包。"
 
-[node name="MainSplit" type="HSplitContainer" parent="Shell/RootColumn"]
+[node name="HeaderCollapsedSpacer" type="Control" parent="Shell/RootColumn/HeaderCollapsedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeaderExpandButton" type="Button" parent="Shell/RootColumn/HeaderCollapsedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = "v"
+
+[node name="BodySplit" type="HSplitContainer" parent="Shell/RootColumn"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-split_offset = 340
+split_offset = 286
 
-[node name="NodeCard" type="PanelContainer" parent="Shell/RootColumn/MainSplit"]
+[node name="NodeCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(286, 0)
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="NodePadding" type="MarginContainer" parent="Shell/RootColumn/MainSplit/NodeCard"]
+[node name="NodeScroll" type="ScrollContainer" parent="Shell/RootColumn/BodySplit/NodeCard"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="NodePadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll"]
 layout_mode = 2
 theme_override_constants/margin_left = 18
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 18
 
-[node name="NodeColumn" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding"]
+[node name="NodeColumn" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="NodeTitle" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "剧情节点"
-
-[node name="LeftCollapseButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-text = "▶"
-
-[node name="NodeHint" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
-autowrap_mode = 3
-text = "左侧维护节点列表，支持对白、选项、结尾三种基础节点。"
-
-[node name="LibraryTitle" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "资源库"
-
-[node name="LibraryHeader" type="HBoxContainer" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
+[node name="NodeHeader" type="HBoxContainer" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="LibraryTypeLabel" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/LibraryHeader"]
-layout_mode = 2
-text = "类型"
-
-[node name="LibraryTypeValue" type="OptionButton" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/LibraryHeader"]
+[node name="NodeTitle" type="Label" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn/NodeHeader"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.188235, 0.160784, 0.133333, 1)
+theme_override_font_sizes/font_size = 22
+text = "工程素材"
 
-[node name="LibraryImportButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/LibraryHeader"]
+[node name="LeftCollapseButton" type="Button" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn/NodeHeader"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 36)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-text = "导入"
+text = "<"
 
-[node name="LibraryDeleteButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/LibraryHeader"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 36)
-layout_mode = 2
-text = "删除"
-
-[node name="LibraryPreview" type="TextureRect" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 150)
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LibraryPathLabel" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
+[node name="NodeHint" type="Label" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
 autowrap_mode = 3
-text = "当前素材：未设置"
+text = "把素材拖到下方节点画布，也可以先在这里统一管理。"
 
-[node name="LibraryList" type="ItemList" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
+[node name="LibraryHeader" type="HBoxContainer" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LibraryImportButton" type="Button" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn/LibraryHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 36)
+layout_mode = 2
+text = "导入"
+
+[node name="LibraryDeleteButton" type="Button" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn/LibraryHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 36)
+layout_mode = 2
+text = "删除"
+
+[node name="LibraryList" type="ItemList" parent="Shell/RootColumn/BodySplit/NodeCard/NodeScroll/NodePadding/NodeColumn"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
 size_flags_vertical = 3
 allow_reselect = true
+script = ExtResource("2_assetlist")
 
-[node name="LibraryHint" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
-autowrap_mode = 3
-text = "拖到中间画布可新建节点，双击可快速选择。"
-
-[node name="EntryNodeLabel" type="Label" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-layout_mode = 2
-text = "故事入口节点 ID"
-
-[node name="EntryNodeValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
+[node name="LeftCollapsedCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit"]
 unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_collapsed")
+
+[node name="LeftCollapsedPadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/LeftCollapsedCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="LeftCollapsedColumn" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/LeftCollapsedCard/LeftCollapsedPadding"]
 layout_mode = 2
 
-[node name="NodeList" type="ItemList" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
+[node name="LeftExpandButton" type="Button" parent="Shell/RootColumn/BodySplit/LeftCollapsedCard/LeftCollapsedPadding/LeftCollapsedColumn"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 340)
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 0
+text = ">"
+
+[node name="LeftCollapsedSpacer" type="Control" parent="Shell/RootColumn/BodySplit/LeftCollapsedCard/LeftCollapsedPadding/LeftCollapsedColumn"]
 layout_mode = 2
 size_flags_vertical = 3
-allow_reselect = true
-select_mode = 0
 
-[node name="AddButtons" type="GridContainer" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn"]
-layout_mode = 2
-columns = 2
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 10
-
-[node name="AddDialogueButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "新增对白"
-
-[node name="AddChoiceButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "新增选项"
-
-[node name="AddEndButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "新增结尾"
-
-[node name="DeleteNodeButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "删除节点"
-
-[node name="AddBackgroundButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "新增背景"
-
-[node name="AddCharacterButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "新增立绘"
-
-[node name="AddBgmButton" type="Button" parent="Shell/RootColumn/MainSplit/NodeCard/NodePadding/NodeColumn/AddButtons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "新增 BGM"
-
-[node name="EditorSplit" type="HSplitContainer" parent="Shell/RootColumn/MainSplit"]
+[node name="EditorArea" type="VBoxContainer" parent="Shell/RootColumn/BodySplit"]
 layout_mode = 2
 size_flags_horizontal = 3
-split_offset = 560
+size_flags_vertical = 3
+theme_override_constants/separation = 18
 
-[node name="NodeEditorCard" type="PanelContainer" parent="Shell/RootColumn/MainSplit/EditorSplit"]
+[node name="EditorTopRow" type="HSplitContainer" parent="Shell/RootColumn/BodySplit/EditorArea"]
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = 820
+
+[node name="NodeEditorCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 480)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="NodeEditorPadding" type="MarginContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard"]
+[node name="NodeEditorPadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard"]
 layout_mode = 2
 theme_override_constants/margin_left = 18
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 18
 
-[node name="NodeEditorColumn" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding"]
+[node name="NodeEditorColumn" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard/NodeEditorPadding"]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 12
 
-[node name="NodeEditorTitle" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeEditorHeader" type="HBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NodeEditorTitle" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/NodeEditorHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.188235, 0.160784, 0.133333, 1)
 theme_override_font_sizes/font_size = 22
 text = "节点编辑"
 
-[node name="StoryGraphTitle" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeEditorHint" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/NodeEditorHeader"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "图形画布"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
+text = "右键空白处添加节点，右键节点可删除。"
 
-[node name="StoryGraph" type="GraphEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeEditorCollapseButton" type="Button" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/NodeEditorHeader"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 280)
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+text = "v"
+
+[node name="StoryGraph" type="GraphEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 420)
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("3_storygraph")
 
-[node name="NodeIdLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeEditorCollapsedCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit/EditorArea"]
+unique_name_in_owner = true
+visible = false
+top_level = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-text = "节点 ID"
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxEmpty_collapsed")
 
-[node name="NodeIdValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeEditorCollapsedPadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/EditorArea/NodeEditorCollapsedCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="NodeEditorCollapsedRow" type="HBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/NodeEditorCollapsedCard/NodeEditorCollapsedPadding"]
+layout_mode = 2
+
+[node name="NodeEditorCollapsedSpacer" type="Control" parent="Shell/RootColumn/BodySplit/EditorArea/NodeEditorCollapsedCard/NodeEditorCollapsedPadding/NodeEditorCollapsedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NodeEditorExpandButton" type="Button" parent="Shell/RootColumn/BodySplit/EditorArea/NodeEditorCollapsedCard/NodeEditorCollapsedPadding/NodeEditorCollapsedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+text = "^"
+
+[node name="MetaCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="MetaScroll" type="ScrollContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MetaPadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="MetaColumn" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MetaHeader" type="HBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MetaTitle" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/MetaHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.188235, 0.160784, 0.133333, 1)
+theme_override_font_sizes/font_size = 22
+text = "节点信息"
+
+[node name="RightCollapseButton" type="Button" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/MetaHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+text = ">"
+
+[node name="NodeIdLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.188235, 0.160784, 0.133333, 1)
+text = "节点编号"
+
+[node name="NodeIdValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="NodeTypeLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeTypeLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.188235, 0.160784, 0.133333, 1)
 text = "节点类型"
 
-[node name="NodeTypeValue" type="OptionButton" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="NodeTypeValue" type="OptionButton" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="DialogueGroup" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="RightCollapsedCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit/EditorArea"]
+unique_name_in_owner = true
+visible = false
+top_level = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_collapsed")
+
+[node name="RightCollapsedPadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/EditorArea/RightCollapsedCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="RightCollapsedColumn" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/RightCollapsedCard/RightCollapsedPadding"]
+layout_mode = 2
+
+[node name="RightExpandButton" type="Button" parent="Shell/RootColumn/BodySplit/EditorArea/RightCollapsedCard/RightCollapsedPadding/RightCollapsedColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 0
+text = "<"
+
+[node name="RightCollapsedSpacer" type="Control" parent="Shell/RootColumn/BodySplit/EditorArea/RightCollapsedCard/RightCollapsedPadding/RightCollapsedColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NodeNameLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.188235, 0.160784, 0.133333, 1)
+text = "节点名称"
+
+[node name="NodeNameValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DialogueGroup" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SpeakerLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/DialogueGroup"]
+[node name="SpeakerLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/DialogueGroup"]
 layout_mode = 2
 text = "说话者"
 
-[node name="SpeakerValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/DialogueGroup"]
+[node name="SpeakerValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/DialogueGroup"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="DialogueTextLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/DialogueGroup"]
+[node name="DialogueTextLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/DialogueGroup"]
 layout_mode = 2
 text = "对白内容"
 
-[node name="DialogueTextValue" type="TextEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/DialogueGroup"]
+[node name="DialogueTextValue" type="TextEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/DialogueGroup"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 180)
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 
-[node name="NextNodeLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/DialogueGroup"]
+[node name="NextNodeLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/DialogueGroup"]
 layout_mode = 2
 text = "下一节点 ID"
 
-[node name="NextNodeValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/DialogueGroup"]
+[node name="NextNodeValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/DialogueGroup"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ChoiceGroup" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="ChoiceGroup" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ChoiceOptionsLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ChoiceGroup"]
+[node name="ChoiceOptionsLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ChoiceGroup"]
 layout_mode = 2
 text = "选项列表"
 
-[node name="ChoiceOptionsHint" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ChoiceGroup"]
+[node name="ChoiceOptionsHint" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ChoiceGroup"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
 autowrap_mode = 3
 text = "每行一个选项，格式：选项文字 => 下一节点 ID"
 
-[node name="ChoiceOptionsValue" type="TextEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ChoiceGroup"]
+[node name="ChoiceOptionsValue" type="TextEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ChoiceGroup"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 220)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 
-[node name="EndGroup" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="EndGroup" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="EndTitleLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/EndGroup"]
+[node name="EndTitleLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/EndGroup"]
 layout_mode = 2
 text = "结尾标题"
 
-[node name="EndTitleValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/EndGroup"]
+[node name="EndTitleValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/EndGroup"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ResourceGroup" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn"]
+[node name="ResourceGroup" type="VBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ResourceNameLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="ResourceNameLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 layout_mode = 2
 text = "资源名称"
 
-[node name="ResourceNameValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="ResourceNameValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ResourcePathLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="ResourcePathLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 layout_mode = 2
 text = "资源路径"
 
-[node name="ResourcePathValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="ResourcePathValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 unique_name_in_owner = true
 layout_mode = 2
-placeholder_text = "可填 res://、user:// 或本地路径；留空时只显示名称"
+placeholder_text = "可填 res://、user:// 或本地文件路径"
 
-[node name="ResourceNextNodeLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="ResourceNextNodeLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 layout_mode = 2
 text = "下一节点 ID"
 
-[node name="ResourceNextNodeValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="ResourceNextNodeValue" type="LineEdit" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AssetActions" type="HBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="AssetActions" type="HBoxContainer" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ImportAssetButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup/AssetActions"]
+[node name="ImportAssetButton" type="Button" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup/AssetActions"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 44)
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "导入素材"
 
-[node name="ApplyAssetButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup/AssetActions"]
+[node name="ApplyAssetButton" type="Button" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup/AssetActions"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 44)
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "使用素材"
 
-[node name="AssetListLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
+[node name="AssetListLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 layout_mode = 2
-text = "工程资源库"
+text = "可用素材"
 
-[node name="AssetList" type="ItemList" parent="Shell/RootColumn/MainSplit/EditorSplit/NodeEditorCard/NodeEditorPadding/NodeEditorColumn/ResourceGroup"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 140)
-layout_mode = 2
-allow_reselect = true
-
-[node name="MetaCard" type="PanelContainer" parent="Shell/RootColumn/MainSplit/EditorSplit"]
-layout_mode = 2
-size_flags_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
-
-[node name="MetaPadding" type="MarginContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard"]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
-
-[node name="MetaColumn" type="VBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="MetaTitle" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "作品信息"
-
-[node name="RightCollapseButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-text = "◀"
-
-[node name="CoverPreview" type="TextureRect" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 190)
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="CoverPathLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
-autowrap_mode = 3
-text = "当前封面：未设置"
-
-[node name="CoverActions" type="HBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="ImportCoverButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn/CoverActions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 42)
-layout_mode = 2
-text = "选择封面"
-
-[node name="ClearCoverButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn/CoverActions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 42)
-layout_mode = 2
-text = "清除封面"
-
-[node name="ReferenceTitle" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "参考图"
-
-[node name="ReferencePreview" type="TextureRect" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 170)
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ReferencePathLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.403922, 0.364706, 0.317647, 1)
-autowrap_mode = 3
-text = "当前参考图：未设置"
-
-[node name="ReferenceActions" type="HBoxContainer" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="ImportReferenceButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn/ReferenceActions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 42)
-layout_mode = 2
-text = "导入参考图"
-
-[node name="ClearReferenceButton" type="Button" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn/ReferenceActions"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 42)
-layout_mode = 2
-text = "清除参考图"
-
-[node name="ReferenceListLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-text = "已管理的参考图"
-
-[node name="ReferenceList" type="ItemList" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
+[node name="AssetList" type="ItemList" parent="Shell/RootColumn/BodySplit/EditorArea/EditorTopRow/MetaCard/MetaScroll/MetaPadding/MetaColumn/ResourceGroup"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 allow_reselect = true
 
-[node name="ProjectTitleLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-text = "作品标题"
-
-[node name="ProjectTitleValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="AuthorLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-text = "作者"
-
-[node name="AuthorValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="VersionLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-text = "版本号"
-
-[node name="VersionValue" type="LineEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="DescriptionLabel" type="Label" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-layout_mode = 2
-text = "作品简介"
-
-[node name="DescriptionValue" type="TextEdit" parent="Shell/RootColumn/MainSplit/EditorSplit/MetaCard/MetaPadding/MetaColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 220)
-layout_mode = 2
-
-[node name="StatusCard" type="PanelContainer" parent="Shell/RootColumn"]
+[node name="StatusCard" type="PanelContainer" parent="Shell/RootColumn/BodySplit/EditorArea"]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="StatusPadding" type="MarginContainer" parent="Shell/RootColumn/StatusCard"]
+[node name="StatusPadding" type="MarginContainer" parent="Shell/RootColumn/BodySplit/EditorArea/StatusCard"]
 layout_mode = 2
 theme_override_constants/margin_left = 18
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 18
 
-[node name="StatusLabel" type="Label" parent="Shell/RootColumn/StatusCard/StatusPadding"]
+[node name="StatusLabel" type="Label" parent="Shell/RootColumn/BodySplit/EditorArea/StatusCard/StatusPadding"]
 unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 3
 text = "准备中"
 
+[node name="AssetContextMenu" type="PopupMenu" parent="."]
+unique_name_in_owner = true
+
+[node name="ImportTypeMenu" type="PopupMenu" parent="."]
+unique_name_in_owner = true
+
+[node name="NodeGraphMenu" type="PopupMenu" parent="."]
+unique_name_in_owner = true
+
 [node name="ExportDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true
-title = "导出包"
+title = "导出"
 size = Vector2i(1100, 720)
 access = 2
 file_mode = 4
-filters = PackedStringArray("*.gala-project ; galagala 制作版", "*.gala-game ; galagala 分享版")
+filters = PackedStringArray("*.gala-project ; galagala 制作包", "*.gala-game ; galagala 分享包")
 
 [node name="ImportAssetDialog" type="FileDialog" parent="."]
 unique_name_in_owner = true
@@ -643,19 +626,3 @@ size = Vector2i(1100, 720)
 access = 2
 file_mode = 0
 filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; 图片素材", "*.ogg, *.mp3, *.wav ; 音频素材", "*.* ; 所有文件")
-
-[node name="CoverDialog" type="FileDialog" parent="."]
-unique_name_in_owner = true
-title = "选择作品封面"
-size = Vector2i(1100, 720)
-access = 2
-file_mode = 0
-filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; 图片封面")
-
-[node name="ReferenceDialog" type="FileDialog" parent="."]
-unique_name_in_owner = true
-title = "导入参考图"
-size = Vector2i(1100, 720)
-access = 2
-file_mode = 0
-filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; 图片素材")

@@ -30,9 +30,11 @@ func _initialize() -> void:
   failed = await _instantiate_and_check(
     EDITOR_SCENE_PATH,
     func(instance: Node) -> bool:
-      var project_label := instance.find_child("ProjectLabel", true, false)
-      var node_list := instance.find_child("NodeList", true, false)
-      return project_label is Label and node_list is ItemList and node_list.item_count > 0
+      var story_graph := instance.find_child("StoryGraph", true, false)
+      var library_list := instance.find_child("LibraryList", true, false)
+      var node_id_value := instance.find_child("NodeIdValue", true, false)
+      var meta_title := instance.find_child("MetaTitle", true, false)
+      return story_graph is GraphEdit and library_list is ItemList and library_list.item_count >= 0 and node_id_value is LineEdit and meta_title is Label
   ) or failed
 
   session_state.open_preview(project_id, project_metadata, story, editor_state, "project")

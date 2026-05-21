@@ -8,6 +8,18 @@ const KIND_GAME := "game"
 const ROOT_DIR := "user://library"
 const CREATIONS_DIR := ROOT_DIR + "/creations"
 const GAMES_DIR := ROOT_DIR + "/games"
+const ASSET_BUCKETS := [
+  "backgrounds",
+  "characters",
+  "expressions",
+  "cgs",
+  "references",
+  "bgm",
+  "voices",
+  "sfx",
+  "ui",
+  "videos",
+]
 
 var rng := RandomNumberGenerator.new()
 
@@ -50,7 +62,7 @@ func list_entries(kind: String) -> Array:
   return entries
 
 
-func create_blank_project(title: String, author: String = "你") -> Dictionary:
+func create_blank_project(title: String, author: String = "作者") -> Dictionary:
   setup()
   var entry_id := _generate_id("proj")
   var project_dir := _project_dir(entry_id)
@@ -74,21 +86,21 @@ func import_entry(source_path: String) -> Dictionary:
   if extension not in ["gala-project", "gala-game", "json"]:
     return {
       "ok": false,
-      "error": "暂时只支持导入 .gala-project、.gala-game 或 .json 原型包。"
+      "error": "暂时只支持导入 .gala-project、.gala-game 或 .json 文件"
     }
 
   var package_result := _read_package_payload(source_path)
   if not package_result.get("ok", false):
     return {
       "ok": false,
-      "error": String(package_result.get("error", "无法读取导入包。"))
+      "error": String(package_result.get("error", "无法读取导入包"))
     }
 
   var payload: Dictionary = package_result.get("payload", {})
   if payload.is_empty():
     return {
       "ok": false,
-      "error": "无法读取导入包，文件可能不是有效 galagala 包。"
+      "error": "导入包无效"
     }
 
   var kind := String(payload.get("kind", ""))
@@ -100,7 +112,7 @@ func import_entry(source_path: String) -> Dictionary:
       invalid_kind_reader.close()
     return {
       "ok": false,
-      "error": "导入包缺少有效 kind 字段，必须是 project 或 game。"
+      "error": "导入包缺少有效 kind 字段"
     }
 
   var entry_id := _generate_id("proj" if kind == KIND_PROJECT else "game")
@@ -117,7 +129,7 @@ func import_entry(source_path: String) -> Dictionary:
   var title := String(payload.get("title", "导入作品"))
   var author := String(payload.get("author", "未署名"))
   var metadata := _build_metadata(kind, entry_id, title, author)
-  metadata["description"] = String(payload.get("description", "通过导入进入本地作品库。"))
+  metadata["description"] = String(payload.get("description", "通过导入进入本地作品库"))
   metadata["source_package"] = source_path.get_file()
   metadata["version"] = String(payload.get("version", "0.1.0"))
   var payload_metadata: Variant = payload.get("metadata", {})
@@ -131,7 +143,7 @@ func import_entry(source_path: String) -> Dictionary:
       copy_failed_reader.close()
     return {
       "ok": false,
-      "error": "导入包复制失败。"
+      "error": "导入包复制失败"
     }
 
   var package_assets := _normalize_asset_index(payload.get("assets", {}))
@@ -392,7 +404,7 @@ func list_project_assets(entry_id: String, asset_type: String = "") -> Array:
   var index := _load_asset_index(entry_id)
   if asset_type.is_empty():
     var all_assets: Array = []
-    for key in ["backgrounds", "characters", "cgs", "references", "audio"]:
+    for key in ASSET_BUCKETS:
       all_assets.append_array(index.get(key, []))
     return all_assets
 
@@ -405,19 +417,19 @@ func import_project_asset(entry_id: String, source_path: String, asset_type: Str
   if entry_id.is_empty() or not DirAccess.dir_exists_absolute(project_dir):
     return {
       "ok": false,
-      "error": "工程不存在。"
+      "error": "工程不存在"
     }
   if not FileAccess.file_exists(source_path):
     return {
       "ok": false,
-      "error": "素材文件不存在。"
+      "error": "素材文件不存在"
     }
 
   var bucket := _asset_bucket_for_type(asset_type)
   if bucket.is_empty():
     return {
       "ok": false,
-      "error": "不支持的素材类型。"
+      "error": "不支持的素材类型"
     }
 
   var target_dir := project_dir.path_join("assets").path_join(bucket)
@@ -428,7 +440,7 @@ func import_project_asset(entry_id: String, source_path: String, asset_type: Str
   if copied != OK:
     return {
       "ok": false,
-      "error": "素材复制失败。"
+      "error": "素材复制失败"
     }
 
   var asset := {
@@ -441,9 +453,9 @@ func import_project_asset(entry_id: String, source_path: String, asset_type: Str
     "imported_at": _timestamp()
   }
   var index := _load_asset_index(entry_id)
-  var assets: Array = index.get(bucket, [])
-  assets.append(asset)
-  index[bucket] = assets
+  var bucket_assets: Array = index.get(bucket, [])
+  bucket_assets.append(asset)
+  index[bucket] = bucket_assets
   _write_json_file(project_dir.path_join("assets/index.json"), _normalize_asset_index(index))
 
   return {
@@ -458,31 +470,29 @@ func delete_project_asset(entry_id: String, asset_id: String, asset_type: String
   if entry_id.is_empty() or not DirAccess.dir_exists_absolute(project_dir):
     return {
       "ok": false,
-      "error": "工程不存在。"
+      "error": "工程不存在"
     }
 
   var index := _load_asset_index(entry_id)
-  var buckets := [ _asset_bucket_for_type(asset_type) ] if not asset_type.is_empty() else ["backgrounds", "characters", "cgs", "references", "audio"]
+  var buckets := [_asset_bucket_for_type(asset_type)] if not asset_type.is_empty() else ASSET_BUCKETS
   for bucket in buckets:
     if String(bucket).is_empty():
       continue
-    var assets: Array = index.get(bucket, [])
-    for i in range(assets.size()):
-      var asset: Variant = assets[i]
+    var bucket_assets: Array = index.get(bucket, [])
+    for i in range(bucket_assets.size()):
+      var asset: Variant = bucket_assets[i]
       if asset is Dictionary and String(asset.get("id", "")) == asset_id:
         var path := String(asset.get("path", ""))
         if not path.is_empty() and FileAccess.file_exists(path):
           DirAccess.remove_absolute(path)
-        assets.remove_at(i)
-        index[bucket] = assets
+        bucket_assets.remove_at(i)
+        index[bucket] = bucket_assets
         _write_json_file(project_dir.path_join("assets/index.json"), _normalize_asset_index(index))
-        return {
-          "ok": true
-        }
+        return {"ok": true}
 
   return {
     "ok": false,
-    "error": "未找到要删除的素材。"
+    "error": "未找到要删除的素材"
   }
 
 
@@ -492,12 +502,12 @@ func import_project_cover(entry_id: String, source_path: String) -> Dictionary:
   if entry_id.is_empty() or not DirAccess.dir_exists_absolute(project_dir):
     return {
       "ok": false,
-      "error": "工程不存在。"
+      "error": "工程不存在"
     }
   if not FileAccess.file_exists(source_path):
     return {
       "ok": false,
-      "error": "封面文件不存在。"
+      "error": "封面文件不存在"
     }
 
   var target_dir := project_dir.path_join("assets/covers")
@@ -508,7 +518,7 @@ func import_project_cover(entry_id: String, source_path: String) -> Dictionary:
   if copied != OK:
     return {
       "ok": false,
-      "error": "封面复制失败。"
+      "error": "封面复制失败"
     }
 
   return {
@@ -533,13 +543,13 @@ func _default_story_graph() -> Dictionary:
         "id": "start",
         "type": "dialogue",
         "speaker": "旁白",
-        "text": "欢迎来到 galagala。这里会成为你的第一个故事起点。",
+        "text": "欢迎来到 galagala，这里会成为你的第一个故事起点。",
         "next": "end"
       },
       {
         "id": "end",
         "type": "end",
-        "title": "未命名结尾"
+        "title": "未命名结局"
       }
     ]
   }
@@ -550,9 +560,14 @@ func _empty_asset_index() -> Dictionary:
     "format_version": FORMAT_VERSION,
     "backgrounds": [],
     "characters": [],
+    "expressions": [],
     "cgs": [],
     "references": [],
-    "audio": []
+    "bgm": [],
+    "voices": [],
+    "sfx": [],
+    "ui": [],
+    "videos": []
   }
 
 
@@ -592,7 +607,7 @@ func _normalized_metadata(kind: String, metadata: Dictionary) -> Dictionary:
 
 func _normalize_asset_index(assets: Dictionary) -> Dictionary:
   var result := _empty_asset_index()
-  for key in ["backgrounds", "characters", "cgs", "references", "audio"]:
+  for key in ASSET_BUCKETS:
     var value: Variant = assets.get(key, [])
     result[key] = value if value is Array else []
   return result
@@ -611,7 +626,7 @@ func _read_package_payload(source_path: String) -> Dictionary:
       archive_reader.close()
       return {
         "ok": false,
-        "error": "导入包缺少 manifest.json。"
+        "error": "导入包缺少 manifest.json"
       }
 
     var manifest_text := archive_reader.read_file("manifest.json").get_string_from_utf8()
@@ -620,7 +635,7 @@ func _read_package_payload(source_path: String) -> Dictionary:
       archive_reader.close()
       return {
         "ok": false,
-        "error": "导入包 manifest.json 不是有效 JSON。"
+        "error": "manifest.json 不是有效 JSON"
       }
 
     return {
@@ -634,7 +649,7 @@ func _read_package_payload(source_path: String) -> Dictionary:
   if payload.is_empty():
     return {
       "ok": false,
-      "error": "无法读取导入包，文件可能不是有效 JSON 或 galagala 压缩包。"
+      "error": "无法读取导入包"
     }
 
   return {
@@ -652,7 +667,7 @@ func _prepare_archive_payload(payload: Dictionary) -> Dictionary:
   var used_paths: Dictionary = {}
   var files: Array = []
 
-  for bucket in ["backgrounds", "characters", "cgs", "references", "audio"]:
+  for bucket in ASSET_BUCKETS:
     var archive_entries: Array = []
     var entries: Array = source_assets.get(bucket, [])
     for raw_asset in entries:
@@ -728,7 +743,7 @@ func _payload_cover_path(payload: Dictionary) -> String:
 func _copy_package_assets(entry_dir: String, package_assets: Dictionary) -> Dictionary:
   var imported_assets := _empty_asset_index()
   var path_map: Dictionary = {}
-  for bucket in ["backgrounds", "characters", "cgs", "references", "audio"]:
+  for bucket in ASSET_BUCKETS:
     var entries: Array = package_assets.get(bucket, [])
     var copied_entries: Array = []
     _ensure_dir(entry_dir.path_join("assets").path_join(bucket))
@@ -758,17 +773,13 @@ func _copy_package_assets(entry_dir: String, package_assets: Dictionary) -> Dict
 func _copy_package_cover(entry_dir: String, payload: Dictionary) -> Dictionary:
   var source_path := _payload_cover_path(payload)
   if source_path.is_empty() or not FileAccess.file_exists(source_path):
-    return {
-      "ok": false
-    }
+    return {"ok": false}
 
   var target_dir := entry_dir.path_join("assets/covers")
   _ensure_dir(target_dir)
   var target_path := target_dir.path_join(_safe_filename(source_path.get_file()))
   if DirAccess.copy_absolute(source_path, target_path) != OK:
-    return {
-      "ok": false
-    }
+    return {"ok": false}
 
   return {
     "ok": true,
@@ -779,7 +790,7 @@ func _copy_package_cover(entry_dir: String, payload: Dictionary) -> Dictionary:
 func _extract_archive_assets(reader: ZIPReader, entry_dir: String, package_assets: Dictionary) -> Dictionary:
   var imported_assets := _empty_asset_index()
   var path_map: Dictionary = {}
-  for bucket in ["backgrounds", "characters", "cgs", "references", "audio"]:
+  for bucket in ASSET_BUCKETS:
     var entries: Array = package_assets.get(bucket, [])
     var copied_entries: Array = []
     _ensure_dir(entry_dir.path_join("assets").path_join(bucket))
@@ -811,18 +822,14 @@ func _extract_archive_assets(reader: ZIPReader, entry_dir: String, package_asset
 func _extract_archive_cover(reader: ZIPReader, entry_dir: String, payload: Dictionary) -> Dictionary:
   var archive_path := _payload_cover_path(payload)
   if archive_path.is_empty() or not _is_safe_archive_asset_path(archive_path, "covers") or not reader.file_exists(archive_path):
-    return {
-      "ok": false
-    }
+    return {"ok": false}
 
   var target_dir := entry_dir.path_join("assets/covers")
   _ensure_dir(target_dir)
   var target_path := target_dir.path_join(_safe_filename(archive_path.get_file()))
   var target_file := FileAccess.open(target_path, FileAccess.WRITE)
   if target_file == null:
-    return {
-      "ok": false
-    }
+    return {"ok": false}
   target_file.store_buffer(reader.read_file(archive_path))
   return {
     "ok": true,
@@ -873,12 +880,22 @@ func _asset_bucket_for_type(asset_type: String) -> String:
       return "backgrounds"
     "character":
       return "characters"
+    "expression":
+      return "expressions"
     "cg":
       return "cgs"
     "reference":
       return "references"
-    "bgm", "audio":
-      return "audio"
+    "bgm":
+      return "bgm"
+    "voice":
+      return "voices"
+    "sfx":
+      return "sfx"
+    "ui":
+      return "ui"
+    "video":
+      return "videos"
     _:
       return ""
 
@@ -889,12 +906,22 @@ func _asset_id_prefix(asset_type: String) -> String:
       return "asset_bg"
     "character":
       return "asset_char"
+    "expression":
+      return "asset_exp"
     "cg":
       return "asset_cg"
     "reference":
       return "asset_ref"
-    "bgm", "audio":
-      return "asset_audio"
+    "bgm":
+      return "asset_bgm"
+    "voice":
+      return "asset_voice"
+    "sfx":
+      return "asset_sfx"
+    "ui":
+      return "asset_ui"
+    "video":
+      return "asset_video"
     _:
       return "asset"
 
@@ -912,11 +939,8 @@ func _ensure_project_dirs(project_dir: String) -> void:
   _ensure_dir(project_dir.path_join("story"))
   _ensure_dir(project_dir.path_join("assets"))
   _ensure_dir(project_dir.path_join("assets/covers"))
-  _ensure_dir(project_dir.path_join("assets/backgrounds"))
-  _ensure_dir(project_dir.path_join("assets/characters"))
-  _ensure_dir(project_dir.path_join("assets/cgs"))
-  _ensure_dir(project_dir.path_join("assets/references"))
-  _ensure_dir(project_dir.path_join("assets/audio"))
+  for bucket in ASSET_BUCKETS:
+    _ensure_dir(project_dir.path_join("assets").path_join(bucket))
   _ensure_dir(project_dir.path_join("meta"))
   _ensure_dir(project_dir.path_join("saves"))
 
